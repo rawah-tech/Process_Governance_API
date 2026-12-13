@@ -147,11 +147,11 @@ The diagram and `database/schema.sql` cover the six requested governance/auth ta
 
 ## Continuous integration
 
-GitHub Actions runs `bash ./mvnw -B -ntp -Dspring.profiles.active=test clean verify`
-on a clean Ubuntu runner using **Temurin Java 8**, the source level used by
+GitHub Actions runs `mvn -B -ntp -Dspring.profiles.active=test clean verify`
+with the runner-provided Maven on a clean Ubuntu runner using **Temurin Java 8**, the source level used by
 Spring Boot 2.1.8 in this project. It uses the existing in-memory **H2 test
 profile** and does not require a live MySQL database, local `.env`, or
-production JWT secret. Maven dependency caching speeds up repeat runs; failed
+production JWT secret. Using the runner-installed Maven avoids intermittent HTTP 429 failures while downloading the wrapper distribution. Maven dependency caching speeds up repeat runs; failed
 builds upload Surefire test reports for debugging.
 
 Run the same checks locally:
