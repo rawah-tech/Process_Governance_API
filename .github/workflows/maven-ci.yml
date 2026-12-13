@@ -20,8 +20,10 @@ jobs:
           distribution: temurin
           java-version: '8'
           cache: maven
+      # GitHub-hosted Ubuntu runners provide Maven. Avoid downloading the
+      # Maven Wrapper distribution, which intermittently returns HTTP 429.
       - name: Compile and run isolated H2 tests
-        run: bash ./mvnw -B -ntp -Dspring.profiles.active=test clean verify
+        run: mvn -B -ntp -Dspring.profiles.active=test clean verify
       - name: Upload JUnit reports on failure
         if: failure()
         uses: actions/upload-artifact@v4
