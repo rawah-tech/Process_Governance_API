@@ -145,6 +145,26 @@ The diagram and `database/schema.sql` cover the six requested governance/auth ta
 └── pom.xml
 ```
 
+## Continuous integration
+
+GitHub Actions runs `bash ./mvnw -B -ntp -Dspring.profiles.active=test clean verify`
+on a clean Ubuntu runner using **Temurin Java 8**, the source level used by
+Spring Boot 2.1.8 in this project. It uses the existing in-memory **H2 test
+profile** and does not require a live MySQL database, local `.env`, or
+production JWT secret. Maven dependency caching speeds up repeat runs; failed
+builds upload Surefire test reports for debugging.
+
+Run the same checks locally:
+
+```bash
+bash ./mvnw -B -ntp -Dspring.profiles.active=test clean verify
+```
+
+**Scope:** This CI verifies compilation, unit and application-context tests.
+It does not run the external MySQL/Postman workflow, deploy the application,
+or modernize the older Spring Boot / JWT dependencies. Before production use,
+plan a separate framework/security-dependency upgrade and integration testing.
+
 ## Prerequisites
 
 - A JDK capable of building Java 8 source.
